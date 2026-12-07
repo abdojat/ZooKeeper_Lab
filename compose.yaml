@@ -1,0 +1,43 @@
+name: zookeeper-lab
+x-common: &common
+  image: zookeeper:3.9.7
+  restart: unless-stopped
+  environment: &env
+    ZOO_SERVERS: 'server.1=zoo1:2888:3888;2181 server.2=zoo2:2888:3888;2181 server.3=zoo3:2888:3888;2181'
+    ZOO_TICK_TIME: '2000'
+    ZOO_INIT_LIMIT: '10'
+    ZOO_SYNC_LIMIT: '5'
+    ZOO_4LW_COMMANDS_WHITELIST: 'ruok,srvr,mntr'
+    ZOO_ADMINSERVER_ENABLED: 'false'
+services:
+  zoo1:
+    <<: *common
+    hostname: zoo1
+    environment:
+      <<: *env
+      ZOO_MY_ID: '1'
+    ports: ['127.0.0.1:2181:2181']
+    volumes: [zoo1-data:/data, zoo1-log:/datalog]
+  zoo2:
+    <<: *common
+    hostname: zoo2
+    environment:
+      <<: *env
+      ZOO_MY_ID: '2'
+    ports: ['127.0.0.1:2182:2181']
+    volumes: [zoo2-data:/data, zoo2-log:/datalog]
+  zoo3:
+    <<: *common
+    hostname: zoo3
+    environment:
+      <<: *env
+      ZOO_MY_ID: '3'
+    ports: ['127.0.0.1:2183:2181']
+    volumes: [zoo3-data:/data, zoo3-log:/datalog]
+volumes:
+  zoo1-data:
+  zoo1-log:
+  zoo2-data:
+  zoo2-log:
+  zoo3-data:
+  zoo3-log:
